@@ -1,10 +1,12 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { TasksService } from './tasks.service.js';
 import { Task } from './task.interface.js';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
+import { AuthGuard } from '../common/guadrs/auth.guard.js';
 
 @Controller('tasks')
+@UseGuards(AuthGuard)
 export class TasksController {
     constructor(private readonly tasksService: TasksService) { }
 
