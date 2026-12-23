@@ -4,14 +4,13 @@ import {
     Injectable,
     UnauthorizedException,
 } from '@nestjs/common';
-
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-    constructor(private reflector: Reflector) {}
+    constructor(private readonly reflector: Reflector) {}
 
     canActivate(context: ExecutionContext): boolean {
         const isPublic = this.reflector.getAllAndOverride<boolean>(
@@ -30,7 +29,7 @@ export class AuthGuard implements CanActivate {
         const token = request.headers.authorization;
 
         if (!token) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException('Authentication required');
         }
 
         return true;
